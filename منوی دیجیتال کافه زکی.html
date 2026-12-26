@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منوی دیجیتال | کافه زکی</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        vazir: ['Vazirmatn', 'sans-serif'],
+                    },
+                    colors: {
+                        espresso: {
+                            950: '#1a0f0a',
+                            900: '#2c1a12',
+                            800: '#3e2519',
+                            700: '#543323',
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f7f1e6',
+                            200: '#ede1ce',
+                            300: '#decbb0',
+                        },
+                        gold: {
+                            400: '#d4af37',
+                            500: '#c59b27',
+                            600: '#a37e1c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #fdfbf7;
+            color: #2c1a12;
+        }
+        /* Hide scrollbar for category pills */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Smooth fade animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        /* Custom toggle switch */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #c59b27;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #c59b27;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-cream-50 text-espresso-900 selection:bg-gold-400 selection:text-espresso-950">
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed top-4 left-4 right-4 z-[100] flex flex-col items-center gap-2 pointer-events-none"></div>
+
+    <!-- Header Section -->
+    <header class="relative bg-gradient-to-b from-espresso-950 via-espresso-900 to-espresso-800 text-cream-50 shadow-xl overflow-hidden">
+        <!-- Subtle decorative pattern -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#d4af37 1px, transparent 1px); background-size: 24px 24px;"></div>
+        
+        <div class="relative max-w-4xl mx-auto px-4 pt-6 pb-8 sm:pt-8 sm:pb-10">
+            <!-- Top Bar: Admin Button -->
+            <div class="flex justify-between items-center mb-6">
+                <div class="inline-flex items-center gap-2 bg-espresso-950/60 border border-gold-500/30 rounded-full px-3 py-1 text-xs sm:text-sm text-cream-200">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="headerLocation">خرمدشت، استان کرمان</span>
+                </div>
+                <button id="openAdminBtn" class="inline-flex items-center gap-2 bg-espresso-950/70 hover:bg-gold-500 hover:text-espresso-950 border border-gold-500/40 text-gold-400 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 shadow-sm cursor-pointer">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>مدیریت منو</span>
+                </button>
+            </div>
+
+            <!-- Cafe Brand Info -->
+            <div class="text-center space-y-3">
+                <div class="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-espresso-950 shadow-lg shadow-gold-500/20 mb-1">
+                    <i class="fa-solid fa-mug-hot text-3xl sm:text-4xl"></i>
+                </div>
+                <h1 id="cafeNameDisplay" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-cream-50">کافه زکی</h1>
+                <p id="cafeSloganDisplay" class="text-cream-200/90 text-sm sm:text-base max-w-md mx-auto font-light">عطر اصیل قهوه، لحظه‌های گرم و آرامش در دل خرمدشت</p>
+                
+                <!-- Meta Chips: Hours & Phone -->
+                <div class="flex flex-wrap items-center justify-center gap-2.5 pt-3">
+                    <div class="inline-flex items-center gap-2 bg-espresso-950/50 border border-cream-200/15 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-cream-100">
+                        <i class="fa-regular fa-clock text-gold-400"></i>
+                        <span id="cafeHoursDisplay">همه‌روزه ۸ صبح تا ۵ عصر</span>
+                    </div>
+                    <a id="cafePhoneLink" href="tel:09926932699" class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-espresso-950 font-bold rounded-xl px-4 py-2 text-xs sm:text-sm transition-all shadow-md hover:shadow-gold-500/30 active:scale-95">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <span id="cafePhoneDisplay" dir="ltr">09926932699</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Bottom curved divider -->
+        <div class="h-4 bg-cream-50 rounded-t-3xl"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 pb-16 -mt-1">
+        
+        <!-- Search & Filter Controls (Sticky) -->
+        <div class="sticky top-0 z-30 bg-cream-50/95 backdrop-blur-md pt-3 pb-3 border-b border-cream-200/60">
+            <!-- Search Bar -->
+            <div class="relative mb-3">
+                <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-espresso-700/50"></i>
+                <input type="text" id="searchInput" placeholder="جستجو در منو (مثلاً: لاته، موهیتو، کیک...)" class="w-full bg-white border border-cream-300/80 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 rounded-2xl py-3 pr-10 pl-10 text-sm text-espresso-900 placeholder:text-espresso-700/40 outline-none transition-all shadow-sm">
+                <button id="clearSearchBtn" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-espresso-700/50 hover:text-espresso-900 p-1">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Category Tabs -->
+            <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+
+        <!-- Menu Count & Hide Unavailable Option -->
+        <div class="flex items-center justify-between text-xs text-espresso-700/75 mt-4 mb-3 px-1">
+            <span id="itemsCountLabel">در حال بارگذاری...</span>
+            <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                <input type="checkbox" id="hideUnavailableToggle" class="accent-gold-600 w-3.5 h-3.5 rounded">
+                <span>مخفی کردن ناموجودها</span>
+            </label>
+        </div>
+
+        <!-- Menu Grid -->
+        <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+            <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-16 px-4">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-cream-200 text-espresso-700/60 mb-3">
+                <i class="fa-solid fa-mug-saucer text-2xl"></i>
+            </div>
+            <h3 class="text-base font-bold text-espresso-900 mb-1">آیتمی پیدا نشد!</h3>
+            <p class="text-sm text-espresso-700/70">عبارت جستجو یا دسته‌بندی دیگری را امتحان کنید.</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-espresso-950 text-cream-200/80 py-6 px-4 mt-auto border-t border-espresso-800">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-coffee text-gold-400"></i>
+                <span>© <span id="footerYear"></span> <strong id="footerCafeName" class="text-cream-50">کافه زکی</strong> — تمامی حقوق محفوظ است.</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-cream-200/50">ساخته‌شده با عشق برای قهوه‌دوستان</span>
+                <button id="footerAdminBtn" class="text-gold-400 hover:underline flex items-center gap-1 cursor-pointer">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>ورود مدیر</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL: Admin Login ==================== -->
+    <div id="loginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-espresso-950/75 backdrop-blur-sm">
+        <div class="bg-cream-50 rounded-3xl w-full max-w-sm p-6 shadow-2xl border border-cream-200 animate-fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-bold text-espresso-900 flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-gold-600"></i>
+                    ورود به پنل مدیریت
+                </h2>
+                <button id="closeLoginModal" class="w-8 h-8 rounded-full hover:bg-cream-200 flex items-center justify-center text-espresso-700 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-espresso-700/80 mb-4 leading-relaxed">
+                برای ویرایش قیمت‌ها، اضافه کردن آیتم جدید یا تغییر اطلاعات کافه، رمز عبور را وارد کنید.
+                <br>
+                <span class="inline-block mt-1 bg-cream-200 text-espresso-900 px-2 py-0.5 rounded font-mono text-[11px]">رمز پیش‌فرض: 1234</span>
+            </p>
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-espresso-800 mb-1.5">رمز عبور مدیریت</label>
+                    <input type="password" id="adminPasswordInput" placeholder="مثلاً: 1234" required class="w-full bg-white border border-cream-300 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 rounded-xl px-4 py-2.5 text-center tracking-widest font-mono outline-none">
+                </div>
+                <button type="submit" class="w-full bg-espresso-900 hover:bg-espresso-800 text-gold-400 font-bold py-2.5 rounded-xl transition shadow-md cursor-pointer">
+                    ورود به پنل
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: Admin Dashboard ==================== -->
+    <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-espresso-950/75 backdrop-blur-sm sm:p-4">
+        <div class="bg-cream-50 w-full max-w-3xl h-[92vh] sm:h-[85vh] rounded-t-3xl sm:rounded-3xl shadow-2xl border border-cream-200 flex flex-col overflow-hidden animate-fade-in">
+            
+            <!-- Dashboard Header -->
+            <div class="bg-espresso-900 text-cream-50 px-5 py-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base font-bold leading-tight">پنل مدیریت منو</h2>
+                        <p class="text-[11px] text-cream-200/70">تغییرات به‌صورت خودکار در این مرورگر ذخیره می‌شوند</p>
+                    </div>
+                </div>
+                <button id="closeAdminModal" class="w-9 h-9 rounded-xl bg-espresso-800 hover:bg-espresso-700 text-cream-100 flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Dashboard Tabs -->
+            <div class="flex border-b border-cream-200 bg-cream-100 px-3 pt-2 gap-1 shrink-0 overflow-x-auto no-scrollbar">
+                <button data-tab="items" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl border-b-2 border-gold-500 text-espresso-900 bg-cream-50 transition cursor-pointer whitespace-nowrap">
+                    <i class="fa-solid fa-list-ul ml-1"></i> مدیریت آیتم‌ها
+                </button>
+                <button data-tab="add" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-espresso-700 hover:text-espresso-900 transition cursor-pointer whitespace-nowrap">
+                    <i class="fa-solid fa-plus-circle ml-1"></i> افزودن / ویرایش آیتم
+                </button>
+                <button data-tab="settings" class="admin-tab-btn px-4 py-2.5 text-xs sm:text-sm font-medium rounded-t-xl border-b-2 border-transparent text-espresso-700 hover:text-espresso-900 transition cursor-pointer whitespace-nowrap">
+                    <i class="fa-solid fa-store ml-1"></i> اطلاعات کافه و بکاپ
+                </button>
+            </div>
+
+            <!-- Dashboard Body -->
+            <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+                
+                <!-- TAB 1: Items List -->
+                <div id="tab-items" class="admin-tab-content space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-cream-100/80 p-3 rounded-2xl border border-cream-200">
+                        <span class="text-xs text-espresso-800">برای ویرایش یا تغییر موجودی هر آیتم از دکمه‌های روبه‌رو استفاده کنید.</span>
+                        <button id="quickAddBtn" class="bg-gold-500 hover:bg-gold-400 text-espresso-950 font-bold text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition cursor-pointer">
+                            <i class="fa-solid fa-plus"></i> آیتم جدید
+                        </button>
+                    </div>
+                    <div id="adminItemsList" class="space-y-2.5">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- TAB 2: Add / Edit Form -->
+                <div id="tab-add" class="admin-tab-content hidden">
+                    <form id="itemForm" class="bg-white p-4 sm:p-5 rounded-2xl border border-cream-200 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between border-b border-cream-100 pb-3">
+                            <h3 id="itemFormTitle" class="font-bold text-espresso-900 text-sm sm:text-base">افزودن آیتم جدید به منو</h3>
+                            <button type="button" id="cancelEditBtn" class="hidden text-xs text-rose-600 hover:underline cursor-pointer">انصراف از ویرایش</button>
+                        </div>
+                        <input type="hidden" id="editItemId">
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-espresso-800 mb-1">نام آیتم <span class="text-rose-500">*</span></label>
+                                <input type="text" id="itemName" required placeholder="مثلاً: اسپرسو دبل" class="w-full bg-cream-50 border border-cream-300 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-espresso-800 mb-1">دسته‌بندی <span class="text-rose-500">*</span></label>
+                                <select id="itemCategory" required class="w-full bg-cream-50 border border-cream-300 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                                    <option value="نوشیدنی گرم">نوشیدنی گرم</option>
+                                    <option value="نوشیدنی سرد">نوشیدنی سرد</option>
+                                    <option value="کیک و دسر">کیک و دسر</option>
+                                    <option value="صبحانه و اسنک">صبحانه و اسنک</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-espresso-800 mb-1">قیمت (به تومان) <span class="text-rose-500">*</span></label>
+                                <input type="number" id="itemPrice" required min="0" step="1000" placeholder="مثلاً: 85000" class="w-full bg-cream-50 border border-cream-300 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-sm outline-none font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-espresso-800 mb-1">برچسب ویژه (اختیاری)</label>
+                                <select id="itemBadge" class="w-full bg-cream-50 border border-cream-300 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-sm outline-none">
+                                    <option value="">بدون برچسب</option>
+                                    <option value="پرفروش">پرفروش</option>
+                                    <option value="جدید">جدید</option>
+                                    <option value="پیشنهاد باریستا">پیشنهاد باریستا</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-espresso-800 mb-1">توضیحات کوتاه</label>
+                            <textarea id="itemDesc" rows="2" placeholder="مثلاً: دبل شات عربیکا با خامه غلیظ..." class="w-full bg-cream-50 border border-cream-300 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-sm outline-none resize-none"></textarea>
+                        </div>
+
+                        <div class="flex items-center justify-between bg-cream-100/70 p-3 rounded-xl">
+                            <span class="text-xs font-semibold text-espresso-900">وضعیت موجودی در کافه</span>
+                            <label class="inline-flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="itemAvailable" checked class="accent-gold-600 w-4 h-4">
+                                <span class="text-xs text-espresso-800">موجود است</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" id="saveItemBtn" class="w-full bg-espresso-900 hover:bg-espresso-800 text-gold-400 font-bold py-3 rounded-xl transition shadow-md cursor-pointer">
+                            ذخیره در منو
+                        </button>
+                    </form>
+                </div>
+
+                <!-- TAB 3: Settings & Backup -->
+                <div id="tab-settings" class="admin-tab-content hidden space-y-4">
+                    <!-- Cafe Info Form -->
+                    <form id="settingsForm" class="bg-white p-4 sm:p-5 rounded-2xl border border-cream-200 shadow-sm space-y-3.5">
+                        <h3 class="font-bold text-espresso-900 text-sm border-b border-cream-100 pb-2">ویرایش اطلاعات کلی کافه</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block text-xs font-semibold text-espresso-800 mb-1">نام کافه</label>
+                                <input type="text" id="settingName" required class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-gold-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-espresso-800 mb-1">شماره تماس</label>
+                                <input type="text" id="settingPhone" required dir="ltr" class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-gold-500 font-mono text-right">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-espresso-800 mb-1">ساعت کاری</label>
+                                <input type="text" id="settingHours" required class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-gold-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-espresso-800 mb-1">آدرس کوتاه</label>
+                                <input type="text" id="settingLocation" required class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-gold-500">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-espresso-800 mb-1">شعار کوتاه زیر نام کافه</label>
+                                <input type="text" id="settingSlogan" class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-gold-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-espresso-800 mb-1">رمز عبور جدید پنل (اختیاری)</label>
+                                <input type="password" id="settingNewPassword" placeholder="در صورت تغییر وارد کنید" class="w-full bg-cream-50 border border-cream-300 rounded-xl px-3 py-2 text-sm outline-none focus:border-gold-500">
+                            </div>
+                        </div>
+                        <button type="submit" class="bg-espresso-900 hover:bg-espresso-800 text-gold-400 font-bold text-xs px-5 py-2.5 rounded-xl transition cursor-pointer">
+                            ذخیره تنظیمات
+                        </button>
+                    </form>
+
+                    <!-- Backup & Restore -->
+                    <div class="bg-white p-4 sm:p-5 rounded-2xl border border-cream-200 shadow-sm space-y-3">
+                        <h3 class="font-bold text-espresso-900 text-sm border-b border-cream-100 pb-2">بکاپ و انتقال منو (JSON)</h3>
+                        <p class="text-xs text-espresso-700/80 leading-relaxed">
+                            از آنجایی که این سایت بدون سرور کار می‌کند، می‌توانید از منوی آپدیت‌شده خود یک فایل خروجی بگیرید و روی گوشی یا سیستم دیگر وارد کنید.
+                        </p>
+                        <div class="flex flex-wrap gap-2.5 pt-1">
+                            <button id="exportJsonBtn" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl inline-flex items-center gap-2 transition cursor-pointer">
+                                <i class="fa-solid fa-download"></i> خروجی گرفتن (Export JSON)
+                            </button>
+                            <label class="bg-blue-700 hover:bg-blue-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl inline-flex items-center gap-2 transition cursor-pointer">
+                                <i class="fa-solid fa-upload"></i> وارد کردن فایل (Import JSON)
+                                <input type="file" id="importJsonInput" accept=".json" class="hidden">
+                            </label>
+                            <button id="resetDefaultBtn" class="bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold px-4 py-2.5 rounded-xl inline-flex items-center gap-2 transition cursor-pointer">
+                                <i class="fa-solid fa-rotate-left"></i> بازگشت به منوی پیش‌فرض
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirm Modal (Instead of native confirm()) -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4 bg-espresso-950/75 backdrop-blur-sm">
+        <div class="bg-cream-50 rounded-2xl w-full max-w-xs p-5 shadow-2xl border border-cream-200 text-center space-y-4 animate-fade-in">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <p id="confirmMessage" class="text-sm font-semibold text-espresso-900"></p>
+            <div class="flex gap-2">
+                <button id="confirmYesBtn" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold py-2.5 rounded-xl transition cursor-pointer">بله، مطمئنم</button>
+                <button id="confirmNoBtn" class="flex-1 bg-cream-200 hover:bg-cream-300 text-espresso-900 text-xs font-bold py-2.5 rounded-xl transition cursor-pointer">انصراف</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== DEFAULT DATA ====================
+        const STORAGE_KEY = 'cafe_zaki_menu_v1';
+        const DEFAULT_CATEGORIES = ['همه', 'نوشیدنی گرم', 'نوشیدنی سرد', 'کیک و دسر', 'صبحانه و اسنک'];
+
+        const DEFAULT_DATA = {
+            password: '1234',
+            settings: {
+                name: 'کافه زکی',
+                slogan: 'عطر اصیل قهوه، لحظه‌های گرم و آرامش در دل خرمدشت',
+                hours: 'همه‌روزه ۸ صبح تا ۵ عصر',
+                phone: '09926932699',
+                location: 'خرمدشت، استان کرمان'
+            },
+            items: [
+                {
+                    id: 1,
+                    name: 'اسپرسو دبل',
+                    category: 'نوشیدنی گرم',
+                    price: 65000,
+                    desc: 'دبل شات قهوه ۱۰۰٪ عربیکا با رست مدیوم و خامه غلیظ و عطر دلنشین.',
+                    badge: 'پرفروش',
+                    available: true
+                },
+                {
+                    id: 2,
+                    name: 'کافه لاته',
+                    category: 'نوشیدنی گرم',
+                    price: 95000,
+                    desc: 'ترکیب لطیف اسپرسو تازه با شیر بخارداده‌شده و فوم مخملی.',
+                    badge: 'پیشنهاد باریستا',
+                    available: true
+                },
+                {
+                    id: 3,
+                    name: 'کاپوچینو',
+                    category: 'نوشیدنی گرم',
+                    price: 90000,
+                    desc: 'تعادل کلاسیک اسپرسو، شیر گرم و فوم غلیظ روی قهوه.',
+                    badge: '',
+                    available: true
+                },
+                {
+                    id: 4,
+                    name: 'آیس لاته کارامل',
+                    category: 'نوشیدنی سرد',
+                    price: 115000,
+                    desc: 'اسپرسو، شیر سرد، یخ و سیروپ کارامل دست‌ساز، خنک و انرژی‌بخش.',
+                    badge: 'پرفروش',
+                    available: true
+                },
+                {
+                    id: 5,
+                    name: 'موهیتو کلاسیک',
+                    category: 'نوشیدنی سرد',
+                    price: 85000,
+                    desc: 'ترکیب تازه لیمو ترش، نعناع معطر، سودا و یخ خردشده.',
+                    badge: 'جدید',
+                    available: true
+                },
+                {
+                    id: 6,
+                    name: 'چیزکیک سن سباستین',
+                    category: 'کیک و دسر',
+                    price: 145000,
+                    desc: 'چیزکیک پخته‌شده با بافت نرم و کرمی همراه با سس شکلات بلژیکی.',
+                    badge: 'پرفروش',
+                    available: true
+                },
+                {
+                    id: 7,
+                    name: 'کیک شکلاتی دبل چاکلت',
+                    category: 'کیک و دسر',
+                    price: 110000,
+                    desc: 'اسفنج شکلاتی مرطوب با فیلینگ و گاناش شکلات تلخ.',
+                    badge: '',
+                    available: false
+                },
+                {
+                    id: 8,
+                    name: 'املت مخصوص کافه زکی',
+                    category: 'صبحانه و اسنک',
+                    price: 120000,
+                    desc: 'تخم‌مرغ محلی، سس گوجه‌فرنگی تازه‌پخت، کره و ادویه مخصوص با نان سنگک.',
+                    badge: 'پیشنهاد باریستا',
+                    available: true
+                }
+            ]
+        };
+
+        // ==================== STATE MANAGEMENT ====================
+        let appData = loadData();
+        let activeCategory = 'همه';
+        let searchQuery = '';
+        let hideUnavailable = false;
+        let pendingConfirmAction = null;
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return structuredClone(DEFAULT_DATA);
+                const parsed = JSON.parse(raw);
+                if (!parsed.settings || !Array.isArray(parsed.items)) return structuredClone(DEFAULT_DATA);
+                return parsed;
+            } catch (e) {
+                console.error('Error loading data:', e);
+                return structuredClone(DEFAULT_DATA);
+            }
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (e) {
+                showToast('خطا در ذخیره‌سازی اطلاعات در مرورگر!', 'error');
+            }
+        }
+
+        // ==================== HELPERS ====================
+        function formatPrice(num) {
+            return Number(num || 0).toLocaleString('fa-IR');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const colors = type === 'error'
+                ? 'bg-rose-600 text-white'
+                : type === 'info'
+                ? 'bg-espresso-900 text-cream-50'
+                : 'bg-emerald-700 text-white';
+
+            toast.className = `${colors} px-4 py-2.5 rounded-xl shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2 pointer-events-auto animate-fade-in`;
+            const icon = type === 'error' ? 'fa-circle-exclamation' : type === 'info' ? 'fa-circle-info' : 'fa-circle-check';
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        function openConfirm(message, onConfirm) {
+            document.getElementById('confirmMessage').textContent = message;
+            pendingConfirmAction = onConfirm;
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function getCategoryIcon(cat) {
+            switch (cat) {
+                case 'نوشیدنی گرم': return 'fa-mug-hot';
+                case 'نوشیدنی سرد': return 'fa-glass-water';
+                case 'کیک و دسر': return 'fa-cake-candles';
+                case 'صبحانه و اسنک': return 'fa-utensils';
+                default: return 'fa-border-all';
+            }
+        }
+
+        // ==================== RENDERING ====================
+        function renderCafeInfo() {
+            const s = appData.settings;
+            document.title = `منوی دیجیتال | ${s.name}`;
+            document.getElementById('cafeNameDisplay').textContent = s.name;
+            document.getElementById('footerCafeName').textContent = s.name;
+            document.getElementById('cafeSloganDisplay').textContent = s.slogan || '';
+            document.getElementById('cafeHoursDisplay').textContent = s.hours;
+            document.getElementById('cafePhoneDisplay').textContent = s.phone;
+            document.getElementById('cafePhoneLink').href = `tel:${s.phone}`;
+            document.getElementById('headerLocation').textContent = s.location;
+            document.getElementById('footerYear').textContent = new Date().toLocaleDateString('fa-IR', { year: 'numeric' });
+        }
+
+        function renderCategoryTabs() {
+            const container = document.getElementById('categoryTabs');
+            container.innerHTML = DEFAULT_CATEGORIES.map(cat => {
+                const isActive = cat === activeCategory;
+                const activeClasses = isActive
+                    ? 'bg-espresso-900 text-gold-400 border-espresso-900 shadow-md'
+                    : 'bg-white text-espresso-800 border-cream-300/80 hover:border-gold-500/60 hover:bg-cream-100';
+                return `
+                    <button data-cat="${cat}" class="cat-pill shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${activeClasses}">
+                        <i class="fa-solid ${getCategoryIcon(cat)} text-[11px]"></i>
+                        <span>${cat}</span>
+                    </button>
+                `;
+            }).join('');
+
+            container.querySelectorAll('.cat-pill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCategory = btn.dataset.cat;
+                    renderCategoryTabs();
+                    renderMenu();
+                });
+            });
+        }
+
+        function renderMenu() {
+            const grid = document.getElementById('menuGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countLabel = document.getElementById('itemsCountLabel');
+
+            const filtered = appData.items.filter(item => {
+                const matchCat = activeCategory === 'همه' || item.category === activeCategory;
+                const q = searchQuery.trim().toLowerCase();
+                const matchSearch = !q || item.name.toLowerCase().includes(q) || (item.desc && item.desc.toLowerCase().includes(q));
+                const matchAvail = !hideUnavailable || item.available;
+                return matchCat && matchSearch && matchAvail;
+            });
+
+            countLabel.textContent = `${filtered.length.toLocaleString('fa-IR')} آیتم نمایش داده شده`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => {
+                const badgeColor = item.badge === 'پرفروش'
+                    ? 'bg-amber-100 text-amber-800 border-amber-200'
+                    : item.badge === 'جدید'
+                    ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                    : 'bg-cream-200 text-espresso-900 border-cream-300';
+
+                return `
+                    <article class="relative bg-white rounded-2xl p-4 border border-cream-200/90 shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-3 animate-fade-in ${!item.available ? 'opacity-65 grayscale-[35%]' : ''}">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-1.5">
+                                <h3 class="font-bold text-espresso-950 text-base leading-snug">${item.name}</h3>
+                                <div class="flex items-center gap-1 shrink-0">
+                                    ${!item.available ? `<span class="text-[11px] font-bold bg-rose-100 text-rose-700 border border-rose-200 px-2 py-0.5 rounded-lg">تمام شد</span>` : ''}
+                                    ${item.available && item.badge ? `<span class="text-[11px] font-bold border px-2 py-0.5 rounded-lg ${badgeColor}">${item.badge}</span>` : ''}
+                                </div>
+                            </div>
+                            <p class="text-xs sm:text-[13px] text-espresso-700/80 leading-relaxed">${item.desc || ''}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-2.5 border-t border-dashed border-cream-200">
+                            <span class="inline-flex items-center gap-1 text-[11px] text-espresso-700/60 bg-cream-100 px-2 py-0.5 rounded-md">
+                                <i class="fa-solid ${getCategoryIcon(item.category)}"></i>
+                                ${item.category}
+                            </span>
+                            <div class="flex items-baseline gap-1">
+                                <span class="font-extrabold text-espresso-900 text-base sm:text-lg">${formatPrice(item.price)}</span>
+                                <span class="text-[11px] text-espresso-700/70 font-medium">تومان</span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderAdminItems() {
+            const list = document.getElementById('adminItemsList');
+            if (appData.items.length === 0) {
+                list.innerHTML = `<div class="text-center py-8 text-xs text-espresso-700/60">هنوز هیچ آیتمی در منو ثبت نشده است.</div>`;
+                return;
+            }
+
+            list.innerHTML = appData.items.map(item => `
+                <div class="bg-white border border-cream-200 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h4 class="font-bold text-sm text-espresso-950">${item.name}</h4>
+                            <span class="text-[10px] bg-cream-100 text-espresso-700 px-2 py-0.5 rounded-md">${item.category}</span>
+                            ${item.badge ? `<span class="text-[10px] bg-gold-400/20 text-gold-600 px-2 py-0.5 rounded-md font-semibold">${item.badge}</span>` : ''}
+                        </div>
+                        <div class="text-xs font-bold text-espresso-800 mt-1">${formatPrice(item.price)} تومان</div>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-2 border-t sm:border-t-0 border-cream-100 pt-2 sm:pt-0">
+                        <!-- Availability Toggle -->
+                        <button onclick="toggleItemAvailability(${item.id})" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1.5 rounded-xl border transition cursor-pointer ${item.available ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200'}">
+                            <i class="fa-solid ${item.available ? 'fa-toggle-on text-sm' : 'fa-toggle-off text-sm'}"></i>
+                            ${item.available ? 'موجود' : 'تمام شد'}
+                        </button>
+                        <button onclick="startEditItem(${item.id})" class="w-8 h-8 rounded-xl bg-cream-100 hover:bg-gold-400/30 text-espresso-800 flex items-center justify-center transition cursor-pointer" title="ویرایش">
+                            <i class="fa-solid fa-pen text-xs"></i>
+                        </button>
+                        <button onclick="deleteItem(${item.id})" class="w-8 h-8 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center transition cursor-pointer" title="حذف">
+                            <i class="fa-solid fa-trash text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function fillSettingsForm() {
+            const s = appData.settings;
+            document.getElementById('settingName').value = s.name;
+            document.getElementById('settingPhone').value = s.phone;
+            document.getElementById('settingHours').value = s.hours;
+            document.getElementById('settingLocation').value = s.location;
+            document.getElementById('settingSlogan').value = s.slogan || '';
+            document.getElementById('settingNewPassword').value = '';
+        }
+
+        // ==================== ADMIN ACTIONS ====================
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.classList.add('border-gold-500', 'text-espresso-900', 'bg-cream-50', 'font-bold');
+                    btn.classList.remove('border-transparent', 'text-espresso-700', 'font-medium');
+                } else {
+                    btn.classList.remove('border-gold-500', 'text-espresso-900', 'bg-cream-50', 'font-bold');
+                    btn.classList.add('border-transparent', 'text-espresso-700', 'font-medium');
+                }
+            });
+        }
+
+        window.toggleItemAvailability = function(id) {
+            const item = appData.items.find(i => i.id === id);
+            if (!item) return;
+            item.available = !item.available;
+            saveData();
+            renderAdminItems();
+            renderMenu();
+            showToast(`وضعیت «${item.name}» به ${item.available ? 'موجود' : 'تمام شد'} تغییر کرد.`, 'info');
+        };
+
+        window.startEditItem = function(id) {
+            const item = appData.items.find(i => i.id === id);
+            if (!item) return;
+            document.getElementById('editItemId').value = item.id;
+            document.getElementById('itemName').value = item.name;
+            document.getElementById('itemCategory').value = item.category;
+            document.getElementById('itemPrice').value = item.price;
+            document.getElementById('itemBadge').value = item.badge || '';
+            document.getElementById('itemDesc').value = item.desc || '';
+            document.getElementById('itemAvailable').checked = item.available;
+            document.getElementById('itemFormTitle').textContent = `ویرایش آیتم: ${item.name}`;
+            document.getElementById('saveItemBtn').textContent = 'ذخیره تغییرات';
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+            switchAdminTab('add');
+        };
+
+        window.deleteItem = function(id) {
+            const item = appData.items.find(i => i.id === id);
+            if (!item) return;
+            openConfirm(`آیا از حذف «${item.name}» از منو مطمئن هستید؟`, () => {
+                appData.items = appData.items.filter(i => i.id !== id);
+                saveData();
+                renderAdminItems();
+                renderMenu();
+                showToast(`آیتم «${item.name}» حذف شد.`);
+            });
+        };
+
+        function resetItemForm() {
+            document.getElementById('itemForm').reset();
+            document.getElementById('editItemId').value = '';
+            document.getElementById('itemFormTitle').textContent = 'افزودن آیتم جدید به منو';
+            document.getElementById('saveItemBtn').textContent = 'ذخیره در منو';
+            document.getElementById('cancelEditBtn').classList.add('hidden');
+            document.getElementById('itemAvailable').checked = true;
+        }
+
+        // ==================== EVENT LISTENERS ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCafeInfo();
+            renderCategoryTabs();
+            renderMenu();
+
+            // Search
+            const searchInput = document.getElementById('searchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                clearSearchBtn.classList.toggle('hidden', !searchQuery);
+                renderMenu();
+            });
+            clearSearchBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                searchQuery = '';
+                clearSearchBtn.classList.add('hidden');
+                renderMenu();
+            });
+
+            // Hide unavailable toggle
+            document.getElementById('hideUnavailableToggle').addEventListener('change', (e) => {
+                hideUnavailable = e.target.checked;
+                renderMenu();
+            });
+
+            // Open Login Modal
+            const openLogin = () => {
+                document.getElementById('adminPasswordInput').value = '';
+                document.getElementById('loginModal').classList.remove('hidden');
+                setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
+            };
+            document.getElementById('openAdminBtn').addEventListener('click', openLogin);
+            document.getElementById('footerAdminBtn').addEventListener('click', openLogin);
+            document.getElementById('closeLoginModal').addEventListener('click', () => {
+                document.getElementById('loginModal').classList.add('hidden');
+            });
+
+            // Login Form Submit
+            document.getElementById('loginForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const pass = document.getElementById('adminPasswordInput').value.trim();
+                if (pass === appData.password) {
+                    document.getElementById('loginModal').classList.add('hidden');
+                    document.getElementById('adminModal').classList.remove('hidden');
+                    renderAdminItems();
+                    fillSettingsForm();
+                    switchAdminTab('items');
+                } else {
+                    showToast('رمز عبور اشتباه است! (رمز پیش‌فرض: 1234)', 'error');
+                }
+            });
+
+            // Close Admin Modal
+            document.getElementById('closeAdminModal').addEventListener('click', () => {
+                document.getElementById('adminModal').classList.add('hidden');
+            });
+
+            // Admin Tabs
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchAdminTab(btn.dataset.tab));
+            });
+
+            document.getElementById('quickAddBtn').addEventListener('click', () => {
+                resetItemForm();
+                switchAdminTab('add');
+            });
+
+            document.getElementById('cancelEditBtn').addEventListener('click', () => {
+                resetItemForm();
+                switchAdminTab('items');
+            });
+
+            // Save Item Form
+            document.getElementById('itemForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const editId = document.getElementById('editItemId').value;
+                const payload = {
+                    name: document.getElementById('itemName').value.trim(),
+                    category: document.getElementById('itemCategory').value,
+                    price: Number(document.getElementById('itemPrice').value),
+                    badge: document.getElementById('itemBadge').value,
+                    desc: document.getElementById('itemDesc').value.trim(),
+                    available: document.getElementById('itemAvailable').checked
+                };
+
+                if (editId) {
+                    const idx = appData.items.findIndex(i => i.id === Number(editId));
+                    if (idx !== -1) {
+                        appData.items[idx] = { ...appData.items[idx], ...payload };
+                        showToast(`آیتم «${payload.name}» ویرایش شد.`);
+                    }
+                } else {
+                    const newId = appData.items.length > 0 ? Math.max(...appData.items.map(i => i.id)) + 1 : 1;
+                    appData.items.unshift({ id: newId, ...payload });
+                    showToast(`آیتم «${payload.name}» به منو اضافه شد.`);
+                }
+
+                saveData();
+                resetItemForm();
+                renderAdminItems();
+                renderMenu();
+                switchAdminTab('items');
+            });
+
+            // Settings Form Submit
+            document.getElementById('settingsForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                appData.settings = {
+                    name: document.getElementById('settingName').value.trim(),
+                    phone: document.getElementById('settingPhone').value.trim(),
+                    hours: document.getElementById('settingHours').value.trim(),
+                    location: document.getElementById('settingLocation').value.trim(),
+                    slogan: document.getElementById('settingSlogan').value.trim()
+                };
+                const newPass = document.getElementById('settingNewPassword').value.trim();
+                if (newPass) {
+                    appData.password = newPass;
+                    document.getElementById('settingNewPassword').value = '';
+                }
+                saveData();
+                renderCafeInfo();
+                showToast('اطلاعات کافه با موفقیت ذخیره شد.');
+            });
+
+            // Export JSON
+            document.getElementById('exportJsonBtn').addEventListener('click', () => {
+                const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `cafe-zaki-menu-${new Date().toISOString().slice(0, 10)}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast('فایل بکاپ JSON دانلود شد.');
+            });
+
+            // Import JSON
+            document.getElementById('importJsonInput').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    try {
+                        const imported = JSON.parse(ev.target.result);
+                        if (!imported.settings || !Array.isArray(imported.items)) {
+                            throw new Error('Invalid format');
+                        }
+                        appData = imported;
+                        saveData();
+                        renderCafeInfo();
+                        renderMenu();
+                        renderAdminItems();
+                        fillSettingsForm();
+                        showToast('منو با موفقیت از فایل بازیابی شد!');
+                    } catch (err) {
+                        showToast('فایل انتخاب‌شده معتبر نیست.', 'error');
+                    }
+                };
+                reader.readAsText(file);
+                e.target.value = '';
+            });
+
+            // Reset to Default
+            document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+                openConfirm('آیا مطمئن هستید که می‌خواهید منو به حالت پیش‌فرض برگردد؟ همه تغییرات فعلی حذف می‌شوند.', () => {
+                    appData = structuredClone(DEFAULT_DATA);
+                    saveData();
+                    renderCafeInfo();
+                    renderMenu();
+                    renderAdminItems();
+                    fillSettingsForm();
+                    showToast('منو به حالت پیش‌فرض بازگشت.');
+                });
+            });
+
+            // Confirm Modal Buttons
+            document.getElementById('confirmYesBtn').addEventListener('click', () => {
+                document.getElementById('confirmModal').classList.add('hidden');
+                if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
+                pendingConfirmAction = null;
+            });
+            document.getElementById('confirmNoBtn').addEventListener('click', () => {
+                document.getElementById('confirmModal').classList.add('hidden');
+                pendingConfirmAction = null;
+            });
+        });
+    </script>
+</body>
+</html>
